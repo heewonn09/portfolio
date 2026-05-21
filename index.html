@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이희원 — Backend Developer</title>
+  <meta name="description" content="서비스 병목을 분석하고 성능과 비용을 개선하는 구조를 설계하는 백엔드 개발자 이희원의 포트폴리오" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-card-hover: #161620;
+      --border: #1e1e2e;
+      --border-hover: #2e2e4e;
+      --text: #e2e2f0;
+      --text-muted: #6e6e8a;
+      --accent: #4f9cf9;
+      --accent-green: #3dd68c;
+      --accent-purple: #a78bfa;
+      --accent-orange: #f97316;
+      --accent-yellow: #fbbf24;
+      --font-sans: 'Noto Sans KR', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --nav-height: 64px;
+      --section-padding: 96px 24px;
+      --max-width: 1100px;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+      --transition: 0.2s ease;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: var(--section-padding); }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ===== SECTION HEADING ===== */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--accent); }
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+      border-radius: 2px;
+      margin-bottom: 48px;
+    }
+
+    /* ===== BACKGROUND GRID ===== */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* ===================================================
+       NAV
+    =================================================== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      transition: background var(--transition), backdrop-filter var(--transition), border-bottom var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width var(--transition);
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+      cursor: pointer;
+      aria-label: "메뉴 열기";
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: rgba(10, 10, 15, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 32px;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 99;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .nav-mobile a:hover { color: var(--accent); }
+
+    /* ===================================================
+       HERO
+    =================================================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0 24px;
+    }
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding-top: var(--nav-height);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(79, 156, 249, 0.1);
+      border: 1px solid rgba(79, 156, 249, 0.25);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeDown 0.6s ease 0.1s forwards;
+    }
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeDown 0.6s ease 0.2s forwards;
+    }
+    .hero-name-accent { color: var(--accent); }
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 480px;
+      word-break: keep-all;
+      opacity: 0;
+      animation: fadeDown 0.6s ease 0.3s forwards;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeDown 0.6s ease 0.4s forwards;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid;
+    }
+    .badge-green {
+      color: var(--accent-green);
+      border-color: rgba(61, 214, 140, 0.3);
+      background: rgba(61, 214, 140, 0.08);
+    }
+    .badge-blue {
+      color: var(--accent);
+      border-color: rgba(79, 156, 249, 0.3);
+      background: rgba(79, 156, 249, 0.08);
+    }
+    .badge-num {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeDown 0.6s ease 0.5s forwards;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #6aaeff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(79, 156, 249, 0.3);
+    }
+    .btn-outline {
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Terminal decoration */
+    .hero-terminal {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeLeft 0.8s ease 0.6s forwards;
+    }
+    .terminal-window {
+      background: rgba(18, 18, 26, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(79, 156, 249, 0.1);
+    }
+    .terminal-titlebar {
+      background: #16162a;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .terminal-dot-red { background: #ff5f57; }
+    .terminal-dot-yellow { background: #ffbd2e; }
+    .terminal-dot-green { background: #28ca42; }
+    .terminal-filename {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+    .terminal-body {
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 2;
+    }
+    .t-prompt { color: var(--accent); }
+    .t-cmd { color: var(--text); }
+    .t-comment { color: var(--text-muted); }
+    .t-success { color: var(--accent-green); }
+    .t-skip { color: var(--text-muted); text-decoration: line-through; }
+    .t-highlight { color: var(--accent-yellow); font-weight: 600; }
+    .t-purple { color: var(--accent-purple); }
+    .t-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--accent);
+      animation: blink 1.2s step-start infinite;
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ===================================================
+       ABOUT
+    =================================================== */
+    #about { position: relative; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .about-meta { margin-top: 32px; }
+    .about-meta-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .about-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+    .about-meta-value {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .about-meta-value strong { color: var(--text); font-weight: 500; }
+
+    .strength-cards { display: flex; flex-direction: column; gap: 16px; }
+    .strength-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .strength-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateX(4px);
+    }
+    .strength-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .strength-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .strength-desc {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    /* ===================================================
+       SKILLS
+    =================================================== */
+    #skills { background: linear-gradient(180deg, transparent, rgba(18, 18, 26, 0.5), transparent); }
+    .skills-table { display: flex; flex-direction: column; gap: 32px; }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .skill-level-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: right;
+      padding-right: 16px;
+      border-right: 2px solid var(--border);
+    }
+    .skill-level-strong .skill-level-label { color: var(--accent-orange); border-color: var(--accent-orange); }
+    .skill-level-experienced .skill-level-label { color: var(--accent); border-color: var(--accent); }
+    .skill-level-familiar .skill-level-label { color: var(--text-muted); border-color: var(--border); }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      border: 1px solid;
+      transition: transform var(--transition), box-shadow var(--transition);
+      opacity: 0;
+    }
+    .skill-tag.visible { opacity: 1; }
+    .skill-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .skill-level-strong .skill-tag {
+      font-size: 0.875rem;
+      padding: 7px 16px;
+      color: var(--accent-orange);
+      border-color: rgba(249, 115, 22, 0.3);
+      background: rgba(249, 115, 22, 0.08);
+    }
+    .skill-level-experienced .skill-tag {
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      color: var(--accent);
+      border-color: rgba(79, 156, 249, 0.3);
+      background: rgba(79, 156, 249, 0.08);
+    }
+    .skill-level-familiar .skill-tag {
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      color: var(--text-muted);
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* ===================================================
+       PROJECTS
+    =================================================== */
+    #projects { position: relative; }
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(79, 156, 249, 0.12);
+    }
+    .project-header {
+      padding: 28px 32px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .project-title-group {}
+    .project-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid;
+      margin-bottom: 10px;
+    }
+    .project-tag-blue { color: var(--accent); border-color: rgba(79, 156, 249, 0.35); background: rgba(79, 156, 249, 0.1); }
+    .project-tag-purple { color: var(--accent-purple); border-color: rgba(167, 139, 250, 0.35); background: rgba(167, 139, 250, 0.1); }
+    .project-tag-green { color: var(--accent-green); border-color: rgba(61, 214, 140, 0.35); background: rgba(61, 214, 140, 0.1); }
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .project-github-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .project-github-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .project-stack {
+      padding: 0 32px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stack-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .project-details {
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+    }
+    .project-accordion-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color var(--transition);
+      margin-bottom: 0;
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .project-accordion-btn:hover { color: var(--accent); }
+    .accordion-icon {
+      display: inline-block;
+      transition: transform 0.3s ease;
+      font-style: normal;
+    }
+    .project-card.expanded .accordion-icon { transform: rotate(180deg); }
+    .project-detail-content {
+      display: none;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .detail-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .detail-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .detail-label-red { color: #f87171; }
+    .detail-label-yellow { color: var(--accent-yellow); }
+    .detail-label-green { color: var(--accent-green); }
+    .detail-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .detail-text li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .detail-text li::before { content: '·'; color: var(--accent-green); flex-shrink: 0; }
+
+    /* ===================================================
+       CONTACT
+    =================================================== */
+    #contact { text-align: center; }
+    .contact-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 56px;
+      word-break: keep-all;
+    }
+    .contact-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 80px;
+    }
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 28px 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-width: 160px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .contact-card:hover {
+      border-color: var(--accent);
+      background: rgba(79, 156, 249, 0.05);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(79, 156, 249, 0.12);
+    }
+    .contact-icon { font-size: 1.75rem; line-height: 1; }
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+    .contact-url {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    footer span { color: var(--accent); }
+
+    /* ===================================================
+       RESPONSIVE
+    =================================================== */
+    @media (max-width: 900px) {
+      .project-detail-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root { --section-padding: 72px 20px; }
+
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 0;
+        text-align: left;
+      }
+      .hero-terminal { display: none; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .skill-row {
+        grid-template-columns: 80px 1fr;
+        gap: 16px;
+      }
+      .skill-level-label { font-size: 0.65rem; padding-right: 12px; }
+
+      .project-header { flex-direction: column; }
+      .project-detail-content { grid-template-columns: 1fr; }
+
+      .hero-name { font-size: 3rem; }
+    }
+
+    @media (max-width: 480px) {
+      .project-header { padding: 20px 20px 16px; }
+      .project-stack { padding: 0 20px 16px; }
+      .project-details { padding: 16px 20px; }
+      .badge { font-size: 0.78rem; padding: 6px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav id="navbar" role="navigation" aria-label="메인 네비게이션">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="홈으로">HW</a>
+      <ul class="nav-links">
+        <li><a href="#hero"     aria-label="Hero 섹션">Hero</a></li>
+        <li><a href="#about"    aria-label="About 섹션">About</a></li>
+        <li><a href="#skills"   aria-label="Skills 섹션">Skills</a></li>
+        <li><a href="#projects" aria-label="Projects 섹션">Projects</a></li>
+        <li><a href="#contact"  aria-label="Contact 섹션">Contact</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburgerBtn" aria-label="모바일 메뉴 열기/닫기" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 모바일 메뉴 -->
+  <div class="nav-mobile" id="mobileMenu" role="menu">
+    <a href="#hero"     role="menuitem" aria-label="Hero 섹션">Hero</a>
+    <a href="#about"    role="menuitem" aria-label="About 섹션">About</a>
+    <a href="#skills"   role="menuitem" aria-label="Skills 섹션">Skills</a>
+    <a href="#projects" role="menuitem" aria-label="Projects 섹션">Projects</a>
+    <a href="#contact"  role="menuitem" aria-label="Contact 섹션">Contact</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="hero-inner container">
+      <div class="hero-content">
+        <div class="hero-tag" aria-label="직군">
+          <div class="hero-tag-dot" aria-hidden="true"></div>
+          &lt;/&gt;&nbsp; Backend Developer
+        </div>
+        <h1 class="hero-name">이<span class="hero-name-accent">희원</span></h1>
+        <p class="hero-subtitle">
+          서비스 병목을 분석하고 성능과 비용을 개선하는<br />구조를 설계하는 백엔드 개발자
+        </p>
+        <div class="hero-badges" aria-label="핵심 성과">
+          <div class="badge badge-green">
+            <span>🏷</span>
+            <span>LLM 비용</span>
+            <span class="badge-num">80% 절감</span>
+          </div>
+          <div class="badge badge-blue">
+            <span>🏷</span>
+            <span>응답속도</span>
+            <span class="badge-num">90% 개선</span>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary" aria-label="프로젝트 섹션으로 이동">
+            프로젝트 보기 →
+          </a>
+          <a href="https://github.com/heewonn09" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="GitHub 프로필 열기">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-terminal" aria-label="코드 예시" role="img">
+        <div class="terminal-window">
+          <div class="terminal-titlebar">
+            <div class="terminal-dot terminal-dot-red" aria-hidden="true"></div>
+            <div class="terminal-dot terminal-dot-yellow" aria-hidden="true"></div>
+            <div class="terminal-dot terminal-dot-green" aria-hidden="true"></div>
+            <span class="terminal-filename">dispatcher.java</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-comment">// Rule-based Dispatcher</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">dispatching request...</span></div>
+            <div>&nbsp;</div>
+            <div><span class="t-comment">// classify intent</span></div>
+            <div><span class="t-success">✓</span> <span class="t-cmd">intent: </span><span class="t-highlight">DEVICE_CONTROL</span></div>
+            <div><span class="t-success">✓</span> <span class="t-cmd">route: </span><span class="t-highlight">Rule-based</span> <span class="t-comment">0.3s</span></div>
+            <div><span class="t-skip">✗</span> <span class="t-cmd">LLM+RAG: </span><span class="t-comment">skipped</span></div>
+            <div>&nbsp;</div>
+            <div><span class="t-comment">// result</span></div>
+            <div><span class="t-success">✓</span> <span class="t-cmd">response: </span><span class="t-highlight">200 OK</span></div>
+            <div><span class="t-purple">$</span> <span class="t-cmd">cost reduction: </span><span class="t-success">-80%</span></div>
+            <div><span class="t-purple">$</span> <span class="t-cmd">latency: </span><span class="t-success">-90%</span></div>
+            <div>&nbsp;</div>
+            <div><span class="t-prompt">›</span> <span class="t-cursor" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">// about</p>
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal reveal-delay-1">
+          <p>
+            <strong>AI 챗봇과 IoT 시스템을 연결하는 백엔드 개발자</strong>입니다.
+          </p>
+          <p>
+            모든 요청을 LLM으로 처리하던 구조를 Rule 기반 분기 구조로 재설계해
+            비용은 <strong>80% 절감</strong>하고, 응답 속도는 <strong>90% 개선</strong>했습니다.
+            이처럼 성능과 비용 문제를 구조 설계로 해결합니다.
+          </p>
+          <p>
+            MQTT 기반 실시간 IoT 통신부터 RAG를 활용한 AI 응답 품질 개선까지,
+            하드웨어와 소프트웨어를 잇는 경험을 쌓아왔습니다.
+          </p>
+
+          <div class="about-meta">
+            <div class="about-meta-item">
+              <span class="about-meta-label">Education</span>
+              <span class="about-meta-value">
+                <strong>백석대학교</strong> 컴퓨터공학부 정보통신학과<br />
+                2019.03 – 2025.02
+              </span>
+            </div>
+            <div class="about-meta-item">
+              <span class="about-meta-label">Course</span>
+              <span class="about-meta-value">
+                <strong>[KDT] HDC 랩스</strong> 스마트 IoT 풀스택 개발자 1기<br />
+                2025.09 – 2026.02
+              </span>
+            </div>
+            <div class="about-meta-item">
+              <span class="about-meta-label">License</span>
+              <span class="about-meta-value">
+                <strong>정보처리기사</strong> · 2025.09
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="strength-cards reveal reveal-delay-2">
+          <div class="strength-card">
+            <div class="strength-icon" aria-hidden="true">🏗</div>
+            <div>
+              <div class="strength-title">구조 설계</div>
+              <div class="strength-desc">병목 지점을 찾아 구조로 해결 — Rule vs LLM 분기처럼 아키텍처 레벨에서 문제를 제거합니다.</div>
+            </div>
+          </div>
+          <div class="strength-card">
+            <div class="strength-icon" aria-hidden="true">⚡</div>
+            <div>
+              <div class="strength-title">성능 최적화</div>
+              <div class="strength-desc">응답속도·비용을 수치로 증명 — 직감이 아닌 측정 결과로 개선을 검증합니다.</div>
+            </div>
+          </div>
+          <div class="strength-card">
+            <div class="strength-icon" aria-hidden="true">🔗</div>
+            <div>
+              <div class="strength-title">IoT + AI 연결</div>
+              <div class="strength-desc">MQTT · LLM · RAG를 연결한 경험 — 센서부터 자연어 응답까지 전체 흐름을 설계합니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">// skills</p>
+        <h2 class="section-title">Tech <span>Stack</span></h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="skills-table">
+        <div class="skill-row skill-level-strong reveal reveal-delay-1">
+          <div class="skill-level-label" aria-label="숙련 수준: Strong">Strong</div>
+          <div class="skill-tags" role="list" aria-label="강력히 사용하는 기술">
+            <span class="skill-tag" role="listitem">Spring Boot</span>
+            <span class="skill-tag" role="listitem">JPA</span>
+            <span class="skill-tag" role="listitem">MySQL</span>
+            <span class="skill-tag" role="listitem">MQTT</span>
+          </div>
+        </div>
+        <div class="skill-row skill-level-experienced reveal reveal-delay-2">
+          <div class="skill-level-label" aria-label="숙련 수준: Experienced">Experienced</div>
+          <div class="skill-tags" role="list" aria-label="경험 있는 기술">
+            <span class="skill-tag" role="listitem">RAG</span>
+            <span class="skill-tag" role="listitem">Pinecone</span>
+            <span class="skill-tag" role="listitem">Gemini API</span>
+            <span class="skill-tag" role="listitem">React</span>
+            <span class="skill-tag" role="listitem">React Native</span>
+            <span class="skill-tag" role="listitem">Python</span>
+          </div>
+        </div>
+        <div class="skill-row skill-level-familiar reveal reveal-delay-3">
+          <div class="skill-level-label" aria-label="숙련 수준: Familiar">Familiar</div>
+          <div class="skill-tags" role="list" aria-label="기본 경험 기술">
+            <span class="skill-tag" role="listitem">Raspberry Pi</span>
+            <span class="skill-tag" role="listitem">Arduino</span>
+            <span class="skill-tag" role="listitem">GitHub Actions</span>
+            <span class="skill-tag" role="listitem">Swagger</span>
+            <span class="skill-tag" role="listitem">Postman</span>
+            <span class="skill-tag" role="listitem">Notion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">// projects</p>
+        <h2 class="section-title">My <span>Projects</span></h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- 카드 1: NOVA -->
+        <article class="project-card reveal reveal-delay-1">
+          <div class="project-header">
+            <div class="project-title-group">
+              <div class="project-tag project-tag-blue">Main Project</div>
+              <h3 class="project-title">NOVA — 스마트 아파트</h3>
+              <p class="project-desc">IoT 디바이스와 AI 챗봇을 결합한 스마트 아파트 통합관리 플랫폼</p>
+            </div>
+            <a href="https://github.com/heewonn09" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="NOVA 프로젝트 GitHub 열기">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Spring Boot</span>
+            <span class="stack-tag">JPA</span>
+            <span class="stack-tag">Gemini API</span>
+            <span class="stack-tag">RAG</span>
+            <span class="stack-tag">Pinecone</span>
+            <span class="stack-tag">MQTT</span>
+            <span class="stack-tag">React Native</span>
+            <span class="stack-tag">MySQL</span>
+          </div>
+          <div class="project-details">
+            <div class="project-detail-content" aria-label="프로젝트 상세">
+              <div class="detail-item">
+                <div class="detail-label detail-label-red">🔴 문제</div>
+                <ul class="detail-text">
+                  <li>모든 요청을 LLM으로 처리</li>
+                  <li>토큰 한도 초과, 비용 폭증</li>
+                  <li>응답 지연 (4~5초)</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-yellow">🟡 해결</div>
+                <ul class="detail-text">
+                  <li>Rule 기반 Dispatcher 설계</li>
+                  <li>단순 명령 → DB/API 직접 처리</li>
+                  <li>복잡 질의만 LLM+RAG 호출</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-green">✅ 성과</div>
+                <ul class="detail-text">
+                  <li>토큰 사용량 60~80% 절감</li>
+                  <li>응답 0.3~0.8초 (최대 90%↑)</li>
+                  <li>자연어 IoT 제어 구현</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 2: 스마트 주차장 -->
+        <article class="project-card reveal reveal-delay-2">
+          <div class="project-header">
+            <div class="project-title-group">
+              <div class="project-tag project-tag-purple">IoT Project</div>
+              <h3 class="project-title">스마트 주차장 — 모빌리티 허브</h3>
+              <p class="project-desc">RC카와 IoT 센서를 활용한 스마트 주차 시스템</p>
+            </div>
+            <a href="https://github.com/heewonn09" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="스마트 주차장 프로젝트 GitHub 열기">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Spring Boot</span>
+            <span class="stack-tag">JPA</span>
+            <span class="stack-tag">MQTT</span>
+            <span class="stack-tag">Raspberry Pi</span>
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">React</span>
+            <span class="stack-tag">MySQL</span>
+          </div>
+          <div class="project-details">
+            <div class="project-detail-content" aria-label="프로젝트 상세">
+              <div class="detail-item">
+                <div class="detail-label detail-label-red">🔴 문제</div>
+                <ul class="detail-text">
+                  <li>OCR 번호판 인식 정확도 낮음</li>
+                  <li>오인식 → 잘못된 입차 처리 위험</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-yellow">🟡 해결</div>
+                <ul class="detail-text">
+                  <li>자동 승인 → 반자동 구조로 전환</li>
+                  <li>라인트레이서 감지 → MQTT 전송</li>
+                  <li>관리자 확인 → 게이트 제어</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-green">✅ 성과</div>
+                <ul class="detail-text">
+                  <li>OCR 실패에도 서비스 완성</li>
+                  <li>감지→승인→제어 흐름 구현</li>
+                  <li>MQTT 실시간 제어 구축</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 3: 스마트빌딩 -->
+        <article class="project-card reveal reveal-delay-3">
+          <div class="project-header">
+            <div class="project-title-group">
+              <div class="project-tag project-tag-green">IoT Project</div>
+              <h3 class="project-title">스마트빌딩 프로젝트</h3>
+              <p class="project-desc">MQTT 기반 IoT-백엔드 연동 구조를 구축한 주차 관리 시스템</p>
+            </div>
+            <a href="https://github.com/heewonn09" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="스마트빌딩 프로젝트 GitHub 열기">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Java</span>
+            <span class="stack-tag">JDBC</span>
+            <span class="stack-tag">MQTT</span>
+            <span class="stack-tag">Raspberry Pi</span>
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">MySQL</span>
+          </div>
+          <div class="project-details">
+            <div class="project-detail-content" aria-label="프로젝트 상세">
+              <div class="detail-item">
+                <div class="detail-label detail-label-red">🔴 문제</div>
+                <ul class="detail-text">
+                  <li>백엔드-센서 간 데이터 흐름 연결 구조 부재</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-yellow">🟡 해결</div>
+                <ul class="detail-text">
+                  <li>MQTT 기반 센서↔백엔드 연결</li>
+                  <li>JDBC 기반 입출차 기록 조회 API</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-green">✅ 성과</div>
+                <ul class="detail-text">
+                  <li>IoT 통신 구조 이해 (NOVA의 기반)</li>
+                  <li>차량 입출차 기록 조회 완성</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">// contact</p>
+        <h2 class="section-title"><span>Contact</span></h2>
+        <div class="section-divider" aria-hidden="true"></div>
+        <p class="contact-sub">함께 일하고 싶으시다면 편하게 연락주세요.</p>
+      </div>
+
+      <div class="contact-cards reveal reveal-delay-1">
+        <a href="mailto:heewonn09@naver.com" class="contact-card" aria-label="이메일 보내기">
+          <div class="contact-icon" aria-hidden="true">📧</div>
+          <div class="contact-label">Email</div>
+          <div class="contact-url">heewonn09@naver.com</div>
+        </a>
+        <a href="https://github.com/heewonn09" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="GitHub 프로필 열기">
+          <div class="contact-icon" aria-hidden="true">🐙</div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-url">github.com/heewonn09</div>
+        </a>
+        <a href="https://velog.io/@heewon09" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="Velog 블로그 열기">
+          <div class="contact-icon" aria-hidden="true">📝</div>
+          <div class="contact-label">Velog</div>
+          <div class="contact-url">velog.io/@heewon09</div>
+        </a>
+        <a href="https://memo6759.tistory.com" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="Tistory 블로그 열기">
+          <div class="contact-icon" aria-hidden="true">✍️</div>
+          <div class="contact-label">Tistory</div>
+          <div class="contact-url">memo6759.tistory.com</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2025 <span>이희원</span> · Backend Developer</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // --- Nav scroll effect ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // --- Active nav link ---
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observerOpts = { rootMargin: '-40% 0px -55% 0px' };
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, observerOpts);
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // --- Hamburger menu ---
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburgerBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // --- Scroll reveal ---
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // --- Skills stagger animation ---
+    const skillRows = document.querySelectorAll('.skill-row');
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const tags = entry.target.querySelectorAll('.skill-tag');
+          tags.forEach((tag, i) => {
+            setTimeout(() => {
+              tag.style.transition = `opacity 0.35s ease ${i * 60}ms, transform 0.35s ease ${i * 60}ms`;
+              tag.style.transform = 'translateY(0)';
+              tag.classList.add('visible');
+            }, i * 60);
+          });
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    skillRows.forEach(row => {
+      row.querySelectorAll('.skill-tag').forEach(tag => {
+        tag.style.transform = 'translateY(10px)';
+      });
+      skillObserver.observe(row);
+    });
+  </script>
+</body>
+</html>
