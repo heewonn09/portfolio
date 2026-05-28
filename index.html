@@ -618,6 +618,27 @@
     .project-tag-blue { color: var(--accent); border-color: rgba(79, 156, 249, 0.35); background: rgba(79, 156, 249, 0.1); }
     .project-tag-purple { color: var(--accent-purple); border-color: rgba(167, 139, 250, 0.35); background: rgba(167, 139, 250, 0.1); }
     .project-tag-green { color: var(--accent-green); border-color: rgba(61, 214, 140, 0.35); background: rgba(61, 214, 140, 0.1); }
+    .project-tag-orange { color: var(--accent-orange); border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.1); }
+    .project-demo-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 1px solid rgba(61, 214, 140, 0.35);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent-green);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .project-demo-link:hover {
+      border-color: var(--accent-green);
+      background: rgba(61, 214, 140, 0.08);
+      transform: translateY(-2px);
+    }
+    .project-links { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
     .project-title {
       font-size: 1.25rem;
       font-weight: 700;
@@ -1022,10 +1043,13 @@
           <div class="skill-tags" role="list" aria-label="경험 있는 기술">
             <span class="skill-tag" role="listitem">RAG</span>
             <span class="skill-tag" role="listitem">Pinecone</span>
-            <span class="skill-tag" role="listitem">Gemini API</span>
+            <span class="skill-tag" role="listitem">FastAPI</span>
             <span class="skill-tag" role="listitem">React</span>
             <span class="skill-tag" role="listitem">React Native</span>
             <span class="skill-tag" role="listitem">Python</span>
+            <span class="skill-tag" role="listitem">Docker</span>
+            <span class="skill-tag" role="listitem">Redis</span>
+            <span class="skill-tag" role="listitem">GitHub Actions</span>
           </div>
         </div>
         <div class="skill-row skill-level-familiar reveal reveal-delay-3">
@@ -1033,10 +1057,10 @@
           <div class="skill-tags" role="list" aria-label="기본 경험 기술">
             <span class="skill-tag" role="listitem">Raspberry Pi</span>
             <span class="skill-tag" role="listitem">Arduino</span>
-            <span class="skill-tag" role="listitem">GitHub Actions</span>
             <span class="skill-tag" role="listitem">Swagger</span>
             <span class="skill-tag" role="listitem">Postman</span>
             <span class="skill-tag" role="listitem">Notion</span>
+            <span class="skill-tag" role="listitem">Discord</span>
           </div>
         </div>
       </div>
@@ -1062,7 +1086,7 @@
               <h3 class="project-title">NOVA — 스마트 아파트</h3>
               <p class="project-desc">IoT 디바이스와 AI 챗봇을 결합한 스마트 아파트 통합관리 플랫폼</p>
             </div>
-            <a href="https://github.com/heewonn09" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="NOVA 프로젝트 GitHub 열기">
+            <a href="https://github.com/heewonn09/HDC-NOVA-3rd" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="NOVA 프로젝트 GitHub 열기">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
@@ -1107,15 +1131,77 @@
           </div>
         </article>
 
-        <!-- 카드 2: 스마트 주차장 -->
+        <!-- 카드 2: Mindflow -->
         <article class="project-card reveal reveal-delay-2">
+          <div class="project-header">
+            <div class="project-title-group">
+              <div class="project-tag project-tag-orange">Personal Project</div>
+              <h3 class="project-title">Mindflow — AI 행동 코칭 챗봇</h3>
+              <p class="project-desc">FastAPI · 11개 서비스 레이어 · Alembic 마이그레이션 · SSE 실시간 알림 · PWA 배포</p>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/heewonn09/Mini_ChatBot" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="Mindflow 프로젝트 GitHub 열기">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="https://mini-chatbot-1-4247.onrender.com" target="_blank" rel="noopener noreferrer" class="project-demo-link" aria-label="Mindflow 라이브 데모 열기">
+                🌐 Demo
+              </a>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">FastAPI</span>
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">Gemini API</span>
+            <span class="stack-tag">SQLAlchemy</span>
+            <span class="stack-tag">Alembic</span>
+            <span class="stack-tag">React 19</span>
+            <span class="stack-tag">MySQL</span>
+            <span class="stack-tag">Redis</span>
+            <span class="stack-tag">Docker Compose</span>
+            <span class="stack-tag">GitHub Actions</span>
+          </div>
+          <div class="project-details">
+            <div class="project-detail-content" aria-label="프로젝트 상세">
+              <div class="detail-item">
+                <div class="detail-label detail-label-red">🔴 문제</div>
+                <ul class="detail-text">
+                  <li>단일 파일에 856줄 비즈니스 로직 집중</li>
+                  <li>런타임 ALTER TABLE로 DB 스키마 추적 불가</li>
+                  <li>AI 호출 실패 시 서비스 전체 중단</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-yellow">🟡 해결</div>
+                <ul class="detail-text">
+                  <li>11개 서비스 레이어 완전 분리</li>
+                  <li>Alembic 마이그레이션 도입</li>
+                  <li>ChatIntentRouterService + AI fallback</li>
+                  <li>APScheduler + SSE 실시간 이벤트 처리</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-green">✅ 성과</div>
+                <ul class="detail-text">
+                  <li>856줄 → 11개 서비스 클래스 분리</li>
+                  <li>DB 스키마 버전 관리 체계 확립</li>
+                  <li>SSE 실시간 알림 + PWA 배포</li>
+                  <li>pytest 10개 파일 + CI/CD 자동화</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 3: 스마트 주차장 -->
+        <article class="project-card reveal reveal-delay-3">
           <div class="project-header">
             <div class="project-title-group">
               <div class="project-tag project-tag-purple">IoT Project</div>
               <h3 class="project-title">스마트 주차장 — 모빌리티 허브</h3>
               <p class="project-desc">RC카와 IoT 센서를 활용한 스마트 주차 시스템</p>
             </div>
-            <a href="https://github.com/heewonn09" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="스마트 주차장 프로젝트 GitHub 열기">
+            <a href="https://github.com/heewonn09/fs01-2nd-2team-mobilityHub" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="스마트 주차장 프로젝트 GitHub 열기">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
@@ -1152,53 +1238,7 @@
                   <li>OCR 실패에도 서비스 완성</li>
                   <li>감지→승인→제어 흐름 구현</li>
                   <li>MQTT 실시간 제어 구축</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 카드 3: 스마트빌딩 -->
-        <article class="project-card reveal reveal-delay-3">
-          <div class="project-header">
-            <div class="project-title-group">
-              <div class="project-tag project-tag-green">IoT Project</div>
-              <h3 class="project-title">스마트빌딩 프로젝트</h3>
-              <p class="project-desc">MQTT 기반 IoT-백엔드 연동 구조를 구축한 주차 관리 시스템</p>
-            </div>
-            <a href="https://github.com/heewonn09" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="스마트빌딩 프로젝트 GitHub 열기">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              GitHub
-            </a>
-          </div>
-          <div class="project-stack">
-            <span class="stack-tag">Java</span>
-            <span class="stack-tag">JDBC</span>
-            <span class="stack-tag">MQTT</span>
-            <span class="stack-tag">Raspberry Pi</span>
-            <span class="stack-tag">Python</span>
-            <span class="stack-tag">MySQL</span>
-          </div>
-          <div class="project-details">
-            <div class="project-detail-content" aria-label="프로젝트 상세">
-              <div class="detail-item">
-                <div class="detail-label detail-label-red">🔴 문제</div>
-                <ul class="detail-text">
-                  <li>백엔드-센서 간 데이터 흐름 연결 구조 부재</li>
-                </ul>
-              </div>
-              <div class="detail-item">
-                <div class="detail-label detail-label-yellow">🟡 해결</div>
-                <ul class="detail-text">
-                  <li>MQTT 기반 센서↔백엔드 연결</li>
-                  <li>JDBC 기반 입출차 기록 조회 API</li>
-                </ul>
-              </div>
-              <div class="detail-item">
-                <div class="detail-label detail-label-green">✅ 성과</div>
-                <ul class="detail-text">
-                  <li>IoT 통신 구조 이해 (NOVA의 기반)</li>
-                  <li>차량 입출차 기록 조회 완성</li>
+                  <li>기술 한계 판단 → 구조 재설계 경험</li>
                 </ul>
               </div>
             </div>
