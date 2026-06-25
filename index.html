@@ -1193,52 +1193,54 @@
           </div>
         </article>
 
-        <!-- 카드 3: 스마트 주차장 -->
+        <!-- 카드 3: 마케팅 에이전트 -->
         <article class="project-card reveal reveal-delay-3">
           <div class="project-header">
             <div class="project-title-group">
-              <div class="project-tag project-tag-purple">IoT Project</div>
-              <h3 class="project-title">스마트 주차장 — 모빌리티 허브</h3>
-              <p class="project-desc">RC카와 IoT 센서를 활용한 스마트 주차 시스템</p>
+              <div class="project-tag project-tag-green">AI Agent Project</div>
+              <h3 class="project-title">Marketing Agent — 멀티 에이전트 자동화</h3>
+              <p class="project-desc">키워드 하나로 수집 → 분석 → 콘텐츠 생성 → PDF 리포트 → 모니터링까지 자동화하는 9-에이전트 마케팅 파이프라인</p>
             </div>
-            <a href="https://github.com/heewonn09/fs01-2nd-2team-mobilityHub" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="스마트 주차장 프로젝트 GitHub 열기">
+            <a href="https://github.com/heewonn09/marketing-agent" target="_blank" rel="noopener noreferrer" class="project-github-link" aria-label="Marketing Agent 프로젝트 GitHub 열기">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
           </div>
           <div class="project-stack">
-            <span class="stack-tag">Spring Boot</span>
-            <span class="stack-tag">JPA</span>
-            <span class="stack-tag">MQTT</span>
-            <span class="stack-tag">Raspberry Pi</span>
             <span class="stack-tag">Python</span>
-            <span class="stack-tag">React</span>
-            <span class="stack-tag">MySQL</span>
+            <span class="stack-tag">Flask</span>
+            <span class="stack-tag">Gemini 2.5</span>
+            <span class="stack-tag">Playwright</span>
+            <span class="stack-tag">SSE</span>
+            <span class="stack-tag">Jinja2</span>
+            <span class="stack-tag">Multi-Agent</span>
           </div>
           <div class="project-details">
             <div class="project-detail-content" aria-label="프로젝트 상세">
               <div class="detail-item">
                 <div class="detail-label detail-label-red">🔴 문제</div>
                 <ul class="detail-text">
-                  <li>OCR 번호판 인식 정확도 낮음</li>
-                  <li>오인식 → 잘못된 입차 처리 위험</li>
+                  <li>마케팅 인사이트 수집·분석·콘텐츠 작성이 모두 수작업</li>
+                  <li>각 단계가 분리되어 일관성 없는 결과물 생성</li>
+                  <li>단일 LLM 호출로 토큰 낭비 및 컨텍스트 오염</li>
                 </ul>
               </div>
               <div class="detail-item">
                 <div class="detail-label detail-label-yellow">🟡 해결</div>
                 <ul class="detail-text">
-                  <li>자동 승인 → 반자동 구조로 전환</li>
-                  <li>라인트레이서 감지 → MQTT 전송</li>
-                  <li>관리자 확인 → 게이트 제어</li>
+                  <li>9개 전문 에이전트로 책임 완전 분리 설계</li>
+                  <li>Flask SSE + Queue + Thread로 실시간 파이프라인 스트리밍</li>
+                  <li>Playwright 이중 활용 (크롤링 + PDF 렌더링)</li>
+                  <li>CLAUDE.md 기반 AI-assisted 개발 워크플로우 구축</li>
                 </ul>
               </div>
               <div class="detail-item">
                 <div class="detail-label detail-label-green">✅ 성과</div>
                 <ul class="detail-text">
-                  <li>OCR 실패에도 서비스 완성</li>
-                  <li>감지→승인→제어 흐름 구현</li>
-                  <li>MQTT 실시간 제어 구축</li>
-                  <li>기술 한계 판단 → 구조 재설계 경험</li>
+                  <li>키워드 1개 입력 → 블로그·인스타·광고 카피 3종 자동 생성</li>
+                  <li>Gemini 감성·트렌드·인사이트 분석 → PDF 리포트 자동 출력</li>
+                  <li>네이버 블로그 / Instagram 자동 발행 에이전트 구현</li>
+                  <li>job_id 기반 멀티 파이프라인 동시 실행 지원</li>
                 </ul>
               </div>
             </div>
