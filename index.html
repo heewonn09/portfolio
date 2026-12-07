@@ -959,6 +959,7 @@
           </p>
           <p>Spring Boot·FastAPI 기반 백엔드, REST API, DB, MQTT 및 RAG 개발을 경험했습니다. 현재 산업안전 IoT 장비 연구개발 업무에서 ESP32 펌웨어 수정, 센서 연동, PCB 회로 분석 및 리워크, UART·I2C 통신 검증을 수행하고 있습니다.</p>
           <p>매주 산업현장을 방문하여 센서 설치·철거, 운영 로그 분석, 현장 작업자와의 소통을 경험했습니다. 부품과 코드의 세부 문제부터 제품 구조, 사용성 및 운영상의 병목까지 폭넓게 검토합니다.</p>
+          <p>본업과 병행한 웨어러블 외주 협업에서는 MCU·IMU 브링업, 진동 제어, 전자부 조립, 소재·가공 검토 및 제작업체 기술 협의를 경험했습니다.</p>
 
           <div class="about-meta">
             <div class="about-meta-item">
@@ -1065,6 +1066,19 @@
           </div>
         </div>
         <div class="skill-row skill-level-familiar reveal">
+          <div class="skill-level-label">Prototyping</div>
+          <div class="skill-tags" role="list" aria-label="시제품 제작 및 외주 협업">
+            <span class="skill-tag" role="listitem">IMU Bring-up</span>
+            <span class="skill-tag" role="listitem">FSM</span>
+            <span class="skill-tag" role="listitem">MOSFET</span>
+            <span class="skill-tag" role="listitem">DC 진동모터</span>
+            <span class="skill-tag" role="listitem">Li-Po</span>
+            <span class="skill-tag" role="listitem">모듈 통합</span>
+            <span class="skill-tag" role="listitem">소재·가공 R&amp;D</span>
+            <span class="skill-tag" role="listitem">제작업체 협업</span>
+          </div>
+        </div>
+        <div class="skill-row skill-level-familiar reveal">
           <div class="skill-level-label">Learning</div>
           <div class="skill-tags" role="list" aria-label="Learning">
             <span class="skill-tag" role="listitem">EasyEDA</span>
@@ -1150,6 +1164,64 @@
             <div class="detail-item"><div class="detail-label detail-label-yellow">문제 분석</div><ul class="detail-text"><li>센서·통신 문제와 설치 환경 차이 검토</li><li>현장 작업자 및 관계자 직접 소통</li></ul></div>
             <div class="detail-item"><div class="detail-label detail-label-green">개선 관점</div><ul class="detail-text"><li>제품 사용성·설치 편의성·운영 병목 검토</li><li>개별 부품·코드부터 시스템 운영 전반까지 분석</li></ul></div>
           </div></div>
+        </article>
+
+        <!-- 외주 협업: 웨어러블 -->
+        <article class="project-card reveal">
+          <div class="project-header">
+            <div class="project-title-group">
+              <div class="project-tag project-tag-blue">Contract Collaboration · 2026.09 – 10</div>
+              <h3 class="project-title">웨어러블 — 임베디드 시제품 개발 및 제작 협업</h3>
+              <p class="project-desc">본업과 병행한 외주 협업 · 프로젝트 담당자의 개발 보조 및 시제품 제작 지원 · 자세 피드백, 운동 밴드, 공기압 마사지 웨어러블 3종 개발 검토</p>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">XIAO ESP32-C6</span>
+            <span class="stack-tag">ESP32-CAM</span>
+            <span class="stack-tag">C/C++</span>
+            <span class="stack-tag">I2C</span>
+            <span class="stack-tag">IMU</span>
+            <span class="stack-tag">FSM</span>
+            <span class="stack-tag">GPIO/PWM</span>
+            <span class="stack-tag">MOSFET</span>
+            <span class="stack-tag">Li-Po</span>
+            <span class="stack-tag">Prototyping</span>
+          </div>
+          <div class="project-details">
+            <div class="project-detail-content" aria-label="웨어러블 외주 협업 상세">
+              <div class="detail-item">
+                <div class="detail-label detail-label-red">담당 범위</div>
+                <ul class="detail-text">
+                  <li>부품·소재 조사, 샘플 확보 및 전자부 브링업</li>
+                  <li>IMU 자세값 및 진동 조건 코드 검토·수정</li>
+                  <li>소형 하우징 내부 모듈 배치, 배선·납땜</li>
+                  <li>밴드 소재·자수 및 마사지기 봉제 제작 협의</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-yellow">문제 해결</div>
+                <ul class="detail-text">
+                  <li>I2C 주소 탐색 및 Roll/Pitch 시리얼 로그 확인</li>
+                  <li>자세 기준·상태 전이 조건 수정, MOSFET 교체</li>
+                  <li>인쇄 박리 관찰 후 직물 자수 대안 검토</li>
+                  <li>마사지기 해체 분석, 업체에 치수·구조 요구 전달 및 일정 보고</li>
+                </ul>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label detail-label-green">확인된 결과</div>
+                <ul class="detail-text">
+                  <li>특정 30초 시험에서 데이터 149개, 통신 오류 0회</li>
+                  <li>조건 수정 후 진동 동작 확인 보고 및 모터 ON/OFF 시험</li>
+                  <li>전자 모듈 조립 및 소재·제조업체 협의 수행</li>
+                  <li>완제품 성능·안전 검증, 전원 장애 해결 및 최종 납품은 미확인</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="project-desc" style="margin-top:16px; padding:12px 14px; border:1px solid var(--border); border-radius:var(--radius-sm); line-height:1.8;">
+            <strong>전자부 기능 흐름</strong><br />IMU → I2C → ESP32 → 자세값·조건 판단 → GPIO/PWM → MOSFET → 진동모터<br />
+            <strong>개발 워크플로우</strong><br />요구 분석 → 부품·소재 조사 → 브링업 → 조건 수정 → 업체 협의 → 조립·검수 → 보고
+          </div>
         </article>
 
         <!-- 카드 1: NOVA -->
